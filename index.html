@@ -30,7 +30,12 @@ input[type=text],input[type=password]{width:100%;padding:15px;border:2px solid #
 .ring div{position:relative;text-align:center}.ring b{font-size:46px;color:#0f6e37}.ring span{display:block;font-weight:900;color:#c8102e}
 .rackwrap{position:relative;border-radius:22px;overflow:hidden;margin-top:14px;background:#111}
 .rackwrap img{width:100%;display:block;max-height:460px;object-fit:cover}
-.cell{position:absolute;border:3px solid;border-radius:12px}
+.cell{position:absolute;border:4px solid;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.75),0 8px 18px rgba(0,0,0,.25)}
+.refwrap{border-radius:22px;overflow:hidden;margin-top:12px;border:3px solid #148c46;box-shadow:0 14px 30px rgba(20,140,70,.22)}
+.refwrap img{width:100%;display:block}
+.sect{margin:20px 0 4px;font-size:21px;font-weight:950;color:#c8102e}
+.sect.green{color:#0f6e37}
+.legend{font-weight:750;color:#5b665f;font-size:14px;line-height:1.6}
 .tick{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900}
 .sugg{background:#eaf7ee;border-radius:20px;padding:14px 16px;margin-top:14px;line-height:1.65;font-weight:650}
 .attempts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.chip{background:#fff6d6;border:1.5px solid #f5be28;border-radius:999px;padding:7px 12px;font-weight:850}
@@ -65,7 +70,7 @@ input[type=text],input[type=password]{width:100%;padding:15px;border:2px solid #
 <section class="card hidden" id="resultCard">
 <div class="scorewrap"><h1 data-i="planReady" style="font-size:26px"></h1><p class="sub" id="scoreLabel"></p>
 <div class="ring" id="ring"><div><b id="scoreNum">0%</b><span id="scoreWord"></span></div></div></div>
-<div class="rackwrap" id="rackWrap"><img id="rackImg" alt=""></div>
+<div class="sect" data-i="mistakesTitle"></div><div class="legend" data-i="mistakesLegend"></div><div class="rackwrap" id="rackWrap"><img id="rackImg" alt=""></div><div class="sect green" data-i="perfectTitle"></div><div class="legend" data-i="perfectLegend"></div><div class="refwrap"><img id="refImg" alt=""></div>
 <div class="sugg" id="sugg"></div>
 <div class="attempts" id="attempts"></div>
 <input type="file" id="testFile" accept="image/*" class="hidden">
@@ -93,13 +98,13 @@ input[type=text],input[type=password]{width:100%;padding:15px;border:2px solid #
 
 <script>
 const T={
-ta:{annaView:"அண்ணா பார்வை",title:"கண்ணகி டெடி",subtitle:"ஸ்ரீ கண்ணகி அடுக்கு வடிவமைப்பு மற்றும் பணியாளர் அங்கீகாரம்",listen:"டெடி குரலைக் கேளுங்கள்",yourName:"உங்கள் பெயர்",uploadRack:"அடுக்கு புகைப்படம் பதிவேற்று",photoTip:"அடுக்கு முழுவதும் தெரியும்படி நேராகப் புகைப்படம் எடுங்கள். வாடிக்கையாளர் முகங்கள் வேண்டாம்.",planReady:"அடுக்கு வடிவமைப்பு தயார்",uploadAgain:"ஏற்பாடு செய்த பிறகு மீண்டும் புகைப்படம் பதிவேற்று",newRack:"புதிய அடுக்கு தொடங்கு",estimateNote:"இந்த மதிப்பெண் புகைப்படப் பகுப்பாய்வின் மதிப்பீடு. உண்மையான அடுக்கில் சோதித்து மேம்படுத்தப்படும்.",helloAnna:"வணக்கம் அண்ணா",todayStars:"இன்றைய அடுக்கு நட்சத்திரங்கள்",back:"பணியாளர் பக்கத்திற்குத் திரும்பு",enterPassword:"கடவுச்சொல்லைப் போடுங்கள்",open:"திற",cancel:"ரத்து செய்",
+ta:{annaView:"அண்ணா பார்வை",title:"கண்ணகி டெடி",subtitle:"ஸ்ரீ கண்ணகி அடுக்கு வடிவமைப்பு மற்றும் பணியாளர் அங்கீகாரம்",listen:"டெடி குரலைக் கேளுங்கள்",yourName:"உங்கள் பெயர்",uploadRack:"அடுக்கு புகைப்படம் பதிவேற்று",photoTip:"அடுக்கு முழுவதும் தெரியும்படி நேராகப் புகைப்படம் எடுங்கள். வாடிக்கையாளர் முகங்கள் வேண்டாம்.",planReady:"அடுக்கு வடிவமைப்பு தயார்",mistakesTitle:"1. தற்போதைய அடுக்கு — தவறுகள்",mistakesLegend:"🔴 சிவப்பு வட்டம் = சரி செய்ய வேண்டும். 🟡 மஞ்சள் வட்டம் = சிறு திருத்தம்.",perfectTitle:"2. சரியான அடுக்கு வடிவமைப்பு",perfectLegend:"கீழே உள்ள சரியான மாதிரியைப் பார்த்து அப்படியே ஏற்பாடு செய்யுங்கள்.",uploadAgain:"ஏற்பாடு செய்த பிறகு மீண்டும் புகைப்படம் பதிவேற்று",newRack:"புதிய அடுக்கு தொடங்கு",estimateNote:"இந்த மதிப்பெண் புகைப்படப் பகுப்பாய்வின் மதிப்பீடு. உண்மையான அடுக்கில் சோதித்து மேம்படுத்தப்படும்.",helloAnna:"வணக்கம் அண்ணா",todayStars:"இன்றைய அடுக்கு நட்சத்திரங்கள்",back:"பணியாளர் பக்கத்திற்குத் திரும்பு",enterPassword:"கடவுச்சொல்லைப் போடுங்கள்",open:"திற",cancel:"ரத்து செய்",
 welcome:"வணக்கம்! நான் கண்ணகி டெடி. உங்கள் பெயரைச் சொல்லுங்கள், அடுக்கு புகைப்படம் போடுங்கள்!",nameFirst:"முதலில் உங்கள் பெயரைப் போடுங்கள்.",currentScore:"தற்போதைய அடுக்கு மதிப்பெண்",attemptScore:"முயற்சி மதிப்பெண்",super:"அருமை!",good:"நல்லது!",touch:"சிறு திருத்தம்",perfect:"முழுமையான அடுக்கு!",attempt:"முயற்சி",before:"முன்பு",after:"பின்பு",noResults:"இன்னும் முடிவுகள் இல்லை. பணியாளர் புகைப்படம் பதிவேற்றிய பிறகு பெயரும் மதிப்பெண்ணும் இங்கே வரும்.",wrongPass:"அண்ணா, கடவுச்சொல் சரியாகப் போடுங்கள்.",samePhoto:"இது அதே புகைப்படம். புதிய புகைப்படம் எடுத்துப் போடுங்கள்.",
 passMsg:n=>`அருமை ${n}! நீங்கள் வேலையைச் சரியாக முடித்துவிட்டீர்கள். அண்ணாவிடம் உங்கள் பெயரையும் மதிப்பெண்ணையும் சொல்கிறேன். மகிழ்ச்சியாகப் போய் வாருங்கள்!`,
 tryMsg:n=>`${n}, மதிப்பெண் குறைவு என்று வருத்தப்படாதீர்கள். சிறு திருத்தம் தான். மீண்டும் ஏற்பாடு செய்யுங்கள், சரியாகிவிடும். உங்களால் கண்டிப்பாக முடியும்!`,
 planMsg:n=>`${n}, உங்கள் அடுக்கு வடிவமைப்பு தயார். இந்தப் புகைப்படத்தில் காட்டியபடி பொருட்களை ஏற்பாடு செய்யுங்கள்.`,
 sugg:{group:"பொருட்களை வகை வாரியாக ஒன்றாக அடுக்குங்கள்.",facing:"ஒவ்வொரு பொருளுக்கும் போதுமான இடம் கொடுங்கள்.",align:"பொருட்களை நேராக முன்பக்கம் திருப்பி வையுங்கள்.",full:"இடைவெளிகளை நிரப்புங்கள்.",label:"விலை அட்டைகள் தெரியும்படி வையுங்கள்.",clean:"அடுக்கைச் சுத்தமாகவும் நேர்த்தியாகவும் வையுங்கள்.",hero:"கண் மட்டத்தில் முக்கியப் பொருளை வையுங்கள்.",goodLine:"பொருட்கள் சரியாக அடுக்கப்பட்டுள்ளன."}},
-en:{annaView:"Anna View",title:"Kannaki Teddy",subtitle:"Sri Kannaki Planogram & Employee Recognition",listen:"Listen to Teddy",yourName:"Your name",uploadRack:"Upload Rack Photo",photoTip:"Take a straight photo showing the full rack. No customer faces, please.",planReady:"Planogram Ready",uploadAgain:"After Arranging, Upload Photo Again",newRack:"Start a New Rack",estimateNote:"This score is a photo-analysis estimate. It will be tuned by testing on real racks.",helloAnna:"Vanakkam Anna",todayStars:"Today's Rack Stars",back:"Back to Employee Page",enterPassword:"Enter the password",open:"Open",cancel:"Cancel",
+en:{annaView:"Anna View",title:"Kannaki Teddy",subtitle:"Sri Kannaki Planogram & Employee Recognition",listen:"Listen to Teddy",yourName:"Your name",uploadRack:"Upload Rack Photo",photoTip:"Take a straight photo showing the full rack. No customer faces, please.",planReady:"Planogram Ready",mistakesTitle:"1. Current Rack — Mistakes",mistakesLegend:"🔴 Red circle = must fix. 🟡 Yellow circle = small touch-up.",perfectTitle:"2. Perfect Planogram Reference",perfectLegend:"Arrange exactly like the perfect model below.",uploadAgain:"After Arranging, Upload Photo Again",newRack:"Start a New Rack",estimateNote:"This score is a photo-analysis estimate. It will be tuned by testing on real racks.",helloAnna:"Vanakkam Anna",todayStars:"Today's Rack Stars",back:"Back to Employee Page",enterPassword:"Enter the password",open:"Open",cancel:"Cancel",
 welcome:"Vanakkam! I am Kannaki Teddy. Tell me your name and upload a rack photo!",nameFirst:"Please enter your name first.",currentScore:"Current Rack Score",attemptScore:"Attempt Score",super:"Super!",good:"Good!",touch:"Small Touch-Up",perfect:"Perfect Rack!",attempt:"Attempt",before:"Before",after:"After",noResults:"No results yet. Employee names and marks will appear here after a photo upload.",wrongPass:"Anna, please enter the correct password.",samePhoto:"This is the same photo. Please take and upload a new photo.",
 passMsg:n=>`Super ${n}! You finished the work correctly. I will tell Anna your name and mark. Go happily!`,
 tryMsg:n=>`${n}, do not feel bad about the mark. It is only a small touch-up. Arrange again, it will become correct. You can definitely do it!`,
@@ -127,14 +132,26 @@ bright/=n*n;sat/=n*n;edgeH/=n*n;edgeV/=n*n;const darkP=dark/(n*n);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const parts={group:clamp(10+sat/9,6,20),facing:clamp(8+edgeH/4.2,6,20),align:clamp(20-Math.abs(edgeH-edgeV)/2.4,7,20),full:clamp(15-darkP*34,5,15),label:clamp(4+edgeV/5.5,3,10),clean:clamp(3+bright/24,3,10),hero:clamp(2+sat/24,2,5)};
 const score=Math.round(Object.values(parts).reduce((a,b)=>a+b,0));
-const cells=[];for(let gy=0;gy<3;gy++)for(let gx=0;gx<3;gx++){let e=0,cnt=0;for(let y=gy*40;y<gy*40+40;y++)for(let xx=gx*40;xx<gx*40+40;xx++){const i=y*n+xx;if(xx<n-1)e+=Math.abs(lum[i]-lum[i+1]);cnt++}cells.push(clamp(e/cnt/22,0,1))}
+const cells=[];for(let gy=0;gy<4;gy++)for(let gx=0;gx<4;gx++){let e=0,cnt=0,dk=0,sum=0;const hues=new Set();for(let y=gy*30;y<gy*30+30;y++)for(let xx=gx*30;xx<gx*30+30;xx++){const i=y*n+xx;if(xx<n-1)e+=Math.abs(lum[i]-lum[i+1]);if(lum[i]<45)dk++;sum+=lum[i];const r=d[i*4],g=d[i*4+1],b=d[i*4+2];if(Math.max(r,g,b)-Math.min(r,g,b)>70)hues.add(Math.floor(Math.atan2(Math.sqrt(3)*(g-b),2*r-g-b)*3/Math.PI)+6);cnt++}const disorder=clamp((e/cnt)/26,0,1)*.45+clamp(dk/cnt*2.2,0,1)*.3+clamp(hues.size/9,0,1)*.25;cells.push(disorder)}
 return{score,parts,cells,hash:String(hash)+'-'+img.width+'x'+img.height}}
+
+function generateReference(img){const W=900,H=1120,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+x.fillStyle='#ffffff';x.fillRect(0,0,W,H);x.fillStyle='#148c46';x.fillRect(0,0,W,74);x.fillStyle='#fff';x.font='bold 34px system-ui';x.textAlign='center';x.fillText(lang==='ta'?'சரியான அடுக்கு மாதிரி':'PERFECT PLANOGRAM MODEL',W/2,48);
+const bands=[[.03,.25],[.28,.50],[.53,.75],[.78,.98]];const shelfH=(H-110)/4;
+bands.forEach((band,bi)=>{const top=92+bi*shelfH;const sy=band[0]*img.height,sh=(band[1]-band[0])*img.height;
+x.save();try{x.filter='saturate(1.18) contrast(1.06) brightness(1.07)'}catch(e){}
+x.drawImage(img,0,sy,img.width,sh,30,top,W-60,shelfH-34);x.restore();
+x.strokeStyle='rgba(20,140,70,.85)';x.lineWidth=4;for(let g=1;g<8;g++){x.beginPath();x.moveTo(30+g*(W-60)/8,top+8);x.lineTo(30+g*(W-60)/8,top+shelfH-42);x.stroke()}
+for(let g=0;g<4;g++){const tx=30+(g*2+1)*(W-60)/8;x.fillStyle='#148c46';x.beginPath();x.arc(tx,top+30,21,0,7);x.fill();x.fillStyle='#fff';x.font='bold 24px system-ui';x.fillText('✓',tx,top+38)}
+x.fillStyle='#26302a';x.fillRect(24,top+shelfH-34,W-48,16);x.fillStyle='#f5b41e';x.fillRect(24,top+shelfH-18,W-48,5);
+x.fillStyle='#c8102e';x.beginPath();x.arc(58,top+30,24,0,7);x.fill();x.fillStyle='#fff';x.font='bold 26px system-ui';x.fillText(String(bi+1),58,top+39)});
+x.strokeStyle='#26302a';x.lineWidth=10;x.strokeRect(18,84,W-36,H-104);return c.toDataURL('image/jpeg',.88)}
 function showResult(img,res,isTest){$('employeeCard').classList.add('hidden');$('annaCard').classList.add('hidden');$('resultCard').classList.remove('hidden');
 $('rackImg').src=img.src;$('scoreNum').textContent=res.score+'%';$('ring').style.setProperty('--p',res.score);
 $('scoreLabel').textContent=isTest?T[lang].attemptScore:T[lang].currentScore;
 $('scoreWord').textContent=res.score>=95?T[lang].perfect:res.score>=85?T[lang].super:res.score>75?T[lang].good:T[lang].touch;
 document.querySelectorAll('.cell').forEach(e=>e.remove());const cols=['#148c46','#f5b41e','#c8102e','#2f7fd0'];
-res.cells.forEach((v,i)=>{const cell=document.createElement('div');cell.className='cell';const gx=i%3,gy=Math.floor(i/3);cell.style.left=(3+gx*32)+'%';cell.style.top=(4+gy*31)+'%';cell.style.width='29%';cell.style.height='27%';const col=v>.55?cols[0]:v>.32?cols[1]:cols[2];cell.style.borderColor=col;cell.innerHTML=`<span class="tick" style="background:${col}">${v>.32?'✓':'!'}</span>`;$('rackWrap').appendChild(cell)});
+const ranked=res.cells.map((v,i)=>[v,i]).sort((a,b)=>b[0]-a[0]);const badCount=res.score>75?2:res.score>60?5:8;ranked.slice(0,badCount).forEach(([v,i],rank)=>{const cell=document.createElement('div');cell.className='cell';const gx=i%4,gy=Math.floor(i/4);cell.style.left=(2+gx*24.5)+'%';cell.style.top=(3+gy*24)+'%';cell.style.width='22%';cell.style.height='21%';const col=rank<Math.ceil(badCount/2)?cols[2]:cols[1];cell.style.borderColor=col;cell.innerHTML=`<span class="tick" style="background:${col}">!</span>`;$('rackWrap').appendChild(cell)});$('refImg').src=generateReference(img);
 const weak=Object.entries(res.parts).sort((a,b)=>a[1]/({group:20,facing:20,align:20,full:15,label:10,clean:10,hero:5}[a[0]])-b[1]/({group:20,facing:20,align:20,full:15,label:10,clean:10,hero:5}[b[0]])).slice(0,3);
 $('sugg').innerHTML='✓ '+T[lang].sugg.goodLine+'<br>'+weak.map(([k])=>'→ '+T[lang].sugg[k]).join('<br>');
 renderAttempts();window.scrollTo({top:0,behavior:'smooth'})}
